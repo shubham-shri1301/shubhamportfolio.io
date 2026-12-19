@@ -45,3 +45,11 @@ node_modules
 .env
 dist
 .DS_Store
+/.codex/
+/.claude/
+/.cursor/
+/.windsurf/
+/AGENTS.md
+/CLAUDE.md
+/Resume/
+/assets/
