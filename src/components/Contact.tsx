@@ -22,16 +22,16 @@ const CONTACT_ITEMS = [
   },
   {
     label: "GitHub",
-    value: "github.com/Shubhamcodeing",
-    href: "https://github.com/Shubhamcodeing",
+    value: "github.com/shubham-shri1301",
+    href: "https://github.com/shubham-shri1301",
     iconSrc: "/icons/contact/github.png",
     iconAlt: "GitHub",
     color: "#6b5be6",
   },
   {
     label: "LinkedIn",
-    value: "linkedin.com/in/shubhamshrivastava-11a16422a",
-    href: "https://www.linkedin.com/in/shubhamshrivastava-11a16422a",
+    value: "linkedin.com/in/shubham-shrivastava-11a16422a",
+    href: "https://www.linkedin.com/in/shubham-shrivastava-11a16422a",
     iconSrc: "/icons/contact/linkedin.png",
     iconAlt: "LinkedIn",
     color: "#3aa0ff",
@@ -200,6 +200,10 @@ export default function Contact() {
           <div className="text-sm text-cream/70">
             Built with React • {new Date().getFullYear()}
           </div>
+          <nav aria-label="Social profiles" className="flex gap-4 text-sm">
+            <a href="https://www.linkedin.com/in/shubham-shrivastava-11a16422a" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
+            <a href="https://github.com/shubham-shri1301" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">GitHub</a>
+          </nav>
         </div>
       </footer>
     </>
