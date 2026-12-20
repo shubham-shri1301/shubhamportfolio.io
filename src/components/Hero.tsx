@@ -48,13 +48,8 @@ export default function Hero() {
             {/* CTAs */}
             <div className="flex flex-wrap gap-4">
               <a
-                href="#projects"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document
-                    .querySelector("#projects")
-                    ?.scrollIntoView({ behavior: "smooth" });
-                }}
+                href="/projects"
+                onClick={(e) => { e.preventDefault(); window.history.pushState({}, "", "/projects"); document.getElementById("projects")?.scrollIntoView({ behavior: "smooth", block: "start" }); }}
                 className="inline-flex items-center gap-2 px-6 py-3 bg-coral text-cream font-bold border-[3px] border-ink rounded-full shadow-hard-sm memphis-card"
               >
                 <ArrowDown size={18} />
@@ -78,6 +73,8 @@ export default function Hero() {
                 <img
                   src="/assets/profile.jpg"
                   alt="Shubham"
+                  width={36}
+                  height={36}
                   className="w-9 h-9 rounded-full border-[2px] border-ink object-cover"
                 />
                 <div className="w-9 h-9 rounded-full border-[2px] border-ink bg-teal flex items-center justify-center text-xs font-bold text-cream">

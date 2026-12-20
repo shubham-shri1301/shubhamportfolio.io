@@ -17,13 +17,13 @@ function ToolCard({ name, initials, color, note }: { name: string; initials: str
   );
 }
 
-export default function TechMarquee() {
+export default function TechMarquee({ detailed = false }: { detailed?: boolean } = {}) {
   return (
     <section id="tech" className="relative py-12 bg-ink overflow-hidden">
       {/* Section label */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-6">
         <div className="inline-flex items-center gap-2 px-3 py-1 bg-mustard border-[2px] border-cream/30 rounded-full">
-          <span className="text-xs font-bold text-ink uppercase tracking-wider">Tech Stack</span>
+          <h2 className="text-xs font-bold text-ink uppercase tracking-wider">Tech Stack</h2>
         </div>
       </div>
 
@@ -64,6 +64,7 @@ export default function TechMarquee() {
           ))}
         </div>
       </div>
+      {detailed && <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">{[{ name: "Frontend", tools: [...toolsRow1].filter((tool) => ["Next.js", "TypeScript", "React", "Tailwind CSS"].includes(tool.name)) }, { name: "Backend", tools: [...toolsRow1, ...toolsRow2].filter((tool) => ["Node.js", "Supabase", "PostgreSQL + PL/pgSQL"].includes(tool.name)) }, { name: "Database", tools: [...toolsRow2].filter((tool) => tool.name.includes("PostgreSQL")) }, { name: "Tools", tools: [...toolsRow2].filter((tool) => ["Vercel", "Resend", "Cashfree", "Google OAuth"].includes(tool.name)) }].map((group) => <section key={group.name} className="p-5 bg-cream border-[3px] border-ink rounded-2xl shadow-hard-sm memphis-card"><h2 className="font-display text-2xl font-bold mb-4">{group.name}</h2><div className="space-y-3">{group.tools.map((tool) => <div key={tool.name} className="flex items-center gap-3"><span className="w-10 h-10 rounded-full border-[3px] border-ink flex items-center justify-center text-cream font-bold" style={{ backgroundColor: tool.color }}>{tool.initials}</span><span className="font-bold">{tool.name}</span></div>)}</div></section>)}</div>}
     </section>
   );
 }

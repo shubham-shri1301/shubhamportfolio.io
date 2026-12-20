@@ -1,0 +1,3 @@
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+export default function NextPageCard({ title, to }: { title: string; to: string }) { return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14"><Link to={to} className="group flex items-center justify-between gap-5 p-6 sm:p-9 bg-mustard border-[3px] border-ink rounded-2xl shadow-hard memphis-card hover:-rotate-[0.4deg]"><span><span className="block text-sm font-bold uppercase tracking-wider">Keep exploring</span><span className="block mt-1 font-display font-extrabold text-2xl sm:text-4xl">Next: {title}</span></span><ArrowRight size={30}/></Link></div>; }

@@ -178,6 +178,7 @@ export default function RetroTV() {
             <video
               ref={videoRef}
               src="/assets/hero-bg.mp4"
+              poster="/og-image.png"
               autoPlay={!reducedMotion}
               muted
               loop

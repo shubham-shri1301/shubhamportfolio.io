@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://shubhamportfolio-io.vercel.app/sitemap.xml

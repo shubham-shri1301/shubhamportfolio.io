@@ -24,7 +24,7 @@ interface Point {
   y: number;
 }
 
-export default function EducationJourney() {
+export default function EducationJourney({ detailed = false }: { detailed?: boolean } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopPathRef = useRef<SVGPathElement>(null);
   const desktopDotRef = useRef<SVGCircleElement>(null);
@@ -501,6 +501,7 @@ export default function EducationJourney() {
             </button>
           </div>
         )}
+        {detailed && <div className="mt-8 flex flex-wrap justify-center gap-3">{["Oracle Certified Foundations Associate: Agentic AI", "Java Full Stack Developer (GUVI)", "Data Science (Udemy)", "HackerRank SQL"].map((cert) => <span key={cert} className="px-4 py-2 bg-mustard border-[3px] border-ink rounded-full shadow-hard-sm font-bold text-sm">{cert}</span>)}</div>}
       </div>
     </section>
   );

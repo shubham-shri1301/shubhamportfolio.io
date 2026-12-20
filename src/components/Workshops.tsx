@@ -4,8 +4,9 @@ import { projects, Project } from "../data/projects";
 import { cn } from "../lib/utils";
 import Confetti from "./Confetti";
 import ProjectArt from "./ProjectArt";
+import { Link } from "react-router-dom";
 
-export default function Workshops() {
+export default function Workshops({ fullGrid = false }: { fullGrid?: boolean } = {}) {
   const [active, setActive] = useState(0);
   const [reducedMotion, setReducedMotion] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -301,6 +302,7 @@ export default function Workshops() {
               </article>
             ))}
           </div>
+          {fullGrid && <ProjectGrid/>}
         </div>
       </section>
     );
@@ -469,10 +471,13 @@ export default function Workshops() {
                   Live demo
                 </a>
               )}
+              <Link to={`/projects/${activeProject.slug}`} className="inline-flex items-center px-5 py-2.5 bg-mustard text-ink font-bold text-sm border-[3px] border-ink rounded-full shadow-hard-sm">Read more</Link>
             </div>
           </div>
         </div>
       </div>
+
+      {fullGrid && <ProjectGrid/>}
 
       {/* Lightbox Modal */}
       {lightboxProject && (
@@ -521,4 +526,8 @@ export default function Workshops() {
       )}
     </section>
   );
+}
+
+function ProjectGrid() {
+  return <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14"><h2 className="font-display font-extrabold text-3xl mb-6">All projects</h2><div className="flex flex-wrap gap-2 mb-7">{["All", "Full-stack", "AI", "Live"].map((filter, index) => <span key={filter} className={`px-4 py-2 border-[3px] border-ink rounded-full font-bold ${index === 0 ? "bg-ink text-cream" : "bg-cream"}`}>{filter}</span>)}</div><div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{projects.map((project, index) => <article key={project.slug} className="bg-cream border-[3px] border-ink rounded-2xl p-4 shadow-hard-sm memphis-card" style={{ animation: "cardReveal 420ms ease both", animationDelay: `${index * 60}ms` }}><div className="aspect-[3/2] overflow-hidden border-[3px] border-ink rounded-xl bg-cream"><img src={project.image} alt={project.imageAlt} className="w-full h-full object-contain" loading="lazy"/></div><h3 className="font-display font-bold text-xl mt-4">{project.title}</h3><p className="text-sm text-ink/65 mt-1">{project.category}</p><div className="flex flex-wrap gap-2 mt-3">{project.tags.slice(0, 4).map((tag) => <span key={tag} className="px-2 py-1 text-xs font-bold border-2 border-ink rounded-full">{tag}</span>)}</div><div className="flex flex-wrap gap-2 mt-4"><Link to={`/projects/${project.slug}`} className="px-3 py-2 bg-mustard border-2 border-ink rounded-full text-sm font-bold">Read more</Link>{project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-2 border-2 border-ink rounded-full text-sm font-bold">Live demo</a>}<a href={project.codeUrl} target="_blank" rel="noopener noreferrer" className="px-3 py-2 bg-coral text-cream border-2 border-ink rounded-full text-sm font-bold">View code</a></div></article>)}</div></div>;
 }

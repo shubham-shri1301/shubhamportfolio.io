@@ -1,4 +1,5 @@
 export interface Project {
+  slug: string;
   id: string;
   title: string;
   category: string;
@@ -7,6 +8,7 @@ export interface Project {
   color: string;
   initial: string;
   github: string;
+  codeUrl: string;
   highlights?: string[];
   image: string;
   imageAlt: string;
@@ -16,6 +18,7 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    slug: "queen-jewellery",
     id: "queen-jewellery",
     title: "Queen Jewellery",
     category: "Live e-commerce store + admin dashboard",
@@ -25,6 +28,7 @@ export const projects: Project[] = [
     color: "#3aa0ff",
     initial: "Q",
     github: "https://github.com/shubham-shri1301/queen.github.io",
+    codeUrl: "https://github.com/shubham-shri1301/queen.github.io",
     demoUrl: "https://queen-jewellery-28l9.vercel.app/",
     image: "/projects/queen-jewellery.png",
     imageAlt: "Queen Jewellery storefront hero with gold mangalsutra",
@@ -37,6 +41,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "leadpilot",
     id: "leadpilot",
     title: "LeadPilot",
     category: "AI CRM, MVP in progress",
@@ -53,11 +58,13 @@ export const projects: Project[] = [
     color: "#ff5b57",
     initial: "L",
     github: "https://github.com/Shubhamcodeing",
+    codeUrl: "https://github.com/Shubhamcodeing",
     image: "/projects/leadpilot.jpg",
     imageAlt: "LeadPilot AI CRM dashboard with lead pipeline and follow-up activity",
     imagePosition: "center",
   },
   {
+    slug: "alternative-routes",
     id: "alt-routes",
     title: "Alternative Routes in Road Networks",
     category: "Traffic simulation",
@@ -67,11 +74,13 @@ export const projects: Project[] = [
     color: "#12b3a4",
     initial: "A",
     github: "https://github.com/Shubhamcodeing",
+    codeUrl: "https://github.com/Shubhamcodeing",
     image: "/projects/alternative-routes.png",
     imageAlt: "Alternative routes in a road network traffic simulation",
     imagePosition: "center",
   },
   {
+    slug: "ssh-clustering",
     id: "ssh-clustering",
     title: "Clustering SSH Attacks",
     category: "Security analytics dashboard",
@@ -81,11 +90,13 @@ export const projects: Project[] = [
     color: "#6b5be6",
     initial: "S",
     github: "https://github.com/Shubhamcodeing",
+    codeUrl: "https://github.com/Shubhamcodeing",
     image: "/projects/ssh-attack-clustering.jpg",
     imageAlt: "SSH attack clustering security analytics dashboard",
     imagePosition: "center top",
   },
   {
+    slug: "word-lookup",
     id: "word-lookup",
     title: "Word Lookup Dictionary",
     category: "Search application",
@@ -95,6 +106,7 @@ export const projects: Project[] = [
     color: "#ffc531",
     initial: "W",
     github: "https://github.com/Shubhamcodeing",
+    codeUrl: "https://github.com/Shubhamcodeing",
     image: "/projects/word-lookup-dictionary.jpg",
     imageAlt: "Word Lookup Dictionary search interface with word definitions",
     imagePosition: "center top",

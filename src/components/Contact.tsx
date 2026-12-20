@@ -1,7 +1,6 @@
 import { useState, FormEvent } from "react";
 import { Mail, Send } from "lucide-react";
 import Confetti from "./Confetti";
-import { LogoTile } from "./Nav";
 
 const CONTACT_ITEMS = [
   {
@@ -46,7 +45,7 @@ const CONTACT_ITEMS = [
   },
 ];
 
-export default function Contact() {
+export default function Contact({ strip = false, detailed = false }: { strip?: boolean; detailed?: boolean } = {}) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -62,7 +61,7 @@ export default function Contact() {
 
   return (
     <>
-      <section id="contact" className="relative py-20 overflow-hidden">
+        <section id="contact" className={`relative ${strip ? "py-12" : "py-20"} overflow-hidden`}>
         <Confetti type="triangle" color="#12b3a4" size={26} className="top-12 left-[10%]" />
         <Confetti type="squiggle" color="#ff5b57" size={38} className="bottom-16 right-[8%]" />
 
@@ -81,7 +80,7 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="grid lg:grid-cols-12 gap-8 items-start">
+          {<div className="grid lg:grid-cols-12 gap-8 items-start">
             {/* Contact pills / cards */}
             <div className="lg:col-span-5 space-y-4">
               {CONTACT_ITEMS.map((item) => {
@@ -113,8 +112,8 @@ export default function Contact() {
                   <a
                     key={item.label}
                     href={item.href}
-                    target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
+    target={item.href.startsWith("http") ? "_blank" : undefined}
+    rel={item.href.startsWith("http") ? "me noopener noreferrer" : undefined}
                     className="block"
                   >
                     {inner}
@@ -183,29 +182,10 @@ export default function Contact() {
                 Send Message
               </button>
             </form>
-          </div>
+          </div>}
         </div>
       </section>
 
-      {/* Footer */}
-      <footer className="bg-ink text-cream py-8 border-t-[3px] border-ink">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <a
-            href="#home"
-            className="flex items-center gap-3 font-display font-bold text-lg text-cream"
-          >
-            <LogoTile size={32} />
-            <span>Shubham Pramod Shrivastav</span>
-          </a>
-          <div className="text-sm text-cream/70">
-            Built with React • {new Date().getFullYear()}
-          </div>
-          <nav aria-label="Social profiles" className="flex gap-4 text-sm">
-            <a href="https://www.linkedin.com/in/shubham-shrivastava-11a16422a" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
-            <a href="https://github.com/shubham-shri1301" target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">GitHub</a>
-          </nav>
-        </div>
-      </footer>
     </>
   );
 }

@@ -31,7 +31,7 @@ const SKILL_GROUPS = [
   },
 ];
 
-export default function About() {
+export default function About({ preview = false, detailed = false }: { preview?: boolean; detailed?: boolean } = {}) {
   const { ref, inView } = useInView({ rootMargin: "0px 0px -80px 0px" });
 
   return (
@@ -60,9 +60,11 @@ export default function About() {
                 aria-hidden="true"
               />
               <div className="relative z-10 bg-cream border-[3px] border-ink rounded-2xl overflow-hidden shadow-hard -rotate-2 memphis-card">
-                <img
+            <img
                   src="/assets/profile.jpg"
                   alt="Shubham Pramod Shrivastav wearing a navy blazer and glasses with a laptop"
+                  width={640}
+                  height={800}
                   className="w-full aspect-[4/5] object-cover"
                   loading="lazy"
                 />
@@ -85,9 +87,9 @@ export default function About() {
             </h2>
 
             <p className="text-lg text-ink/80 leading-relaxed">
-              I build software that solves real business problems, from responsive web apps
+              {preview ? "I build useful web and mobile software, and I am currently working on an AI-assisted CRM." : <>I build software that solves real business problems, from responsive web apps
               to Android applications. I'm a B.Tech CSE graduate ('26) working with React,
-              Node.js and SQL. Right now I'm building LeadPilot, an AI-assisted CRM.
+              Node.js and SQL. Right now I'm building LeadPilot, an AI-assisted CRM.</>}
             </p>
 
             {/* Looking for card */}
@@ -101,6 +103,7 @@ export default function About() {
                 in Mumbai, Bengaluru, Hyderabad, Delhi NCR, plus remote and international teams.
               </p>
             </div>
+            {detailed && <div className="grid sm:grid-cols-3 gap-3">{[["City", "Mumbai"], ["Languages", "Hindi and English"], ["Current focus", "AI CRM"]].map(([label, value]) => <article key={label} className="p-4 bg-mustard border-[3px] border-ink rounded-xl shadow-hard-sm memphis-card"><h3 className="font-bold text-sm">{label}</h3><p className="font-display font-bold text-lg">{value}</p></article>)}</div>}
 
             {/* Grouped skill chips */}
             <div className="space-y-3 pt-2">

@@ -19,8 +19,12 @@
 
 /* ---- Base ---- */
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
 }
+
+@keyframes routeFadeSlide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.animate-route { animation: routeFadeSlide 250ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .animate-route { animation: none; } }
 
 body {
   font-family: var(--font-body);
@@ -108,6 +112,14 @@ body {
 .animate-fade-slide-up {
   animation: fadeSlideUp 0.6s ease forwards;
 }
+
+@keyframes routeWipe { 0% { transform: translateX(-102%); } 40% { transform: translateX(0); } 65% { transform: translateX(0); } 100% { transform: translateX(102%); } }
+@keyframes cardReveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+.route-swap { position: relative; }
+.route-wipe { position: absolute; z-index: 40; inset: 0 0 auto; height: 100%; min-height: 100svh; pointer-events: none; background: var(--color-mustard); transform: translateX(-102%); animation: routeWipe 400ms ease-in-out both; }
+.page-reveal > * { animation: cardReveal 420ms ease both; }
+.memphis-card:hover, .memphis-card:focus-visible { transform: translate(2px, 2px) rotate(-0.5deg); }
+@media (prefers-reduced-motion: reduce) { .route-wipe { animation: none; opacity: 0; } .page-reveal > * { animation: none; } }
 
 /* ---- Keyframes: TV Scanline ---- */
 @keyframes scanline {

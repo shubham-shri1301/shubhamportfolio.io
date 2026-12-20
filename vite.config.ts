@@ -4,5 +4,6 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  ssgOptions: { dirStyle: "nested" },
   server: { port: 5173, open: false },
 });
